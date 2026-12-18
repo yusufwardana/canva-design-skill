@@ -9,6 +9,10 @@ Skill buatan sendiri, 18 Desember 2026. Jalurnya konektor Canva Muse yang
 memanggil server MCP resmi Canva. Baca dulu dokumen konektornya:
 `/opt/hatch/connectors/canva/CONNECTOR.md`.
 
+Sumber resmi skill ini file workspace ini. Cermin publiknya
+github.com/yusufwardana/canva-design-skill (v1.0.0, 18 Des 2026) —
+sinkronkan ke repo tiap perubahan berarti, naikkan tag versi.
+
 ## Kapan dipakai
 
 - Bos memanggil `/canva-design <kebutuhan>`.
