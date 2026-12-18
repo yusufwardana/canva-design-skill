@@ -8,7 +8,7 @@ Status per 18 Des 2026. Hanya yang benar-benar dijalankan yang ditandai lulus.
 | Baca link + template | LULUS | Shortlink diselesaikan, desain terbaca via MCP |
 | Salin desain | LULUS | copy-design template seminar, asli tidak berubah |
 | Edit teks (draf) | LULUS | replace_text via open_transaction, pratinjau thumbnail |
-| Edit commit | LULUS ALUR, QC BELUM | Commit sesudah persetujuan, ekspor terverifikasi; judul masih overflow |
+| Edit commit | LULUS PENUH (desain uji) | Overflow diperbaiki, QC 82/100 bukti JSON, ekspor terverifikasi |
 | Render/ekspor | LULUS | export-design PNG tersimpan di workspace |
 | Generate AI + kredit | LULUS | 2 presentasi, kredit terukur 7% lalu 14% |
 | Multi-page consistency | GAGAL / BELUM LULUS | Selisih judul 30px > toleransi 8px; bandingkan per peran halaman |
