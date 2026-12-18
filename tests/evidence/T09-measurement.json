@@ -17,5 +17,24 @@
   "note": "dibandingkan tanpa pemisahan peran pada pengukuran awal; algoritma peran sudah didokumentasikan",
   "timestamp": "2026-12-18T14:20:00+07:00",
   "skill_version": "2.2.7",
-  "design_id": "desain uji"
+  "design_id": "desain uji",
+  "role_based": {
+    "cover": "TIDAK CUKUP SAMPEL",
+    "penutup": "TIDAK CUKUP SAMPEL",
+    "isi": {
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "median_left": 130,
+      "median_top": 50,
+      "deviation_max_px": 40,
+      "tolerance_px": 8,
+      "result": "BELUM LULUS"
+    }
+  }
 }
