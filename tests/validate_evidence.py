@@ -41,6 +41,11 @@ if True:
         if False:
             print(f"FAIL integritas: baris manifest tidak valid: {line.strip()}")
             sys.exit(1)
+        from pathlib import Path
+        resolved = Path(parts[1]).resolve()
+        if Path("tests/evidence").resolve() not in resolved.parents:
+            print(f"FAIL integritas: symlink/path keluar evidence: {parts[1]}")
+            sys.exit(1)
         if parts[1] in listed:
             print(f"FAIL integritas: entri duplikat {parts[1]}")
             sys.exit(1)
@@ -52,7 +57,7 @@ if True:
     for line in open(manifest):
         digest, path = line.split()
         actual = hashlib.sha256(open(path, "rb").read()).hexdigest()
-        if actual != digest:
+        if actual != digest.lower():
             print(f"FAIL integritas {path}: hash berubah sesudah pengujian")
             sys.exit(1)
     print("PASS integritas evidence: hash cocok")
