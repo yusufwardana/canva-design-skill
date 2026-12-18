@@ -11,16 +11,22 @@ import os, re, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def load_cases(path):
-    """Parser YAML minimal untuk struktur test_cases.yaml repo ini."""
-    cases, cur = [], None
-    for line in open(path, encoding="utf-8"):
-        line = line.rstrip("\n")
-        m = re.match(r"\s*-\s+id:\s*(.+)", line)
-        if m:
-            cur = {"id": m.group(1).strip()}; cases.append(cur); continue
-        m = re.match(r"\s+(type|input|expected|assert):\s*\"?(.*?)\"?\s*$", line)
-        if m and cur is not None:
-            cur[m.group(1)] = m.group(2)
+    """Baca YAML dengan PyYAML + validasi skema. Gagal keras bila rusak."""
+    import yaml
+    data = yaml.safe_load(open(path, encoding="utf-8"))
+    cases = data.get("tests") if isinstance(data, dict) else None
+    if not isinstance(cases, list) or not cases:
+        raise ValueError("test_cases.yaml: field tests harus daftar tidak kosong")
+    seen = set()
+    for c in cases:
+        for field in ("id", "type", "input", "expected", "assert"):
+            if not c.get(field):
+                raise ValueError(f"test case tanpa field wajib {field}: {c}")
+        if c["id"] in seen:
+            raise ValueError(f"ID test duplikat: {c['id']}")
+        seen.add(c["id"])
+        if c["type"] not in ("static", "mcp-read", "manual"):
+            raise ValueError(f"tipe test tidak dikenal: {c['type']}")
     return cases
 
 def read(rel):
@@ -56,7 +62,9 @@ def _(case):
 @assertion("no_forbidden_terms")
 def _(case):
     text = all_repo_text()
-    hits = [t for t in ["rew"+"ang", "mih"+"rab", "cosmic"+"labs"] if t in text]
+    terms = ["rew"+"ang", "mih"+"rab", "cosmic"+"labs", "yusuf"+"wardana",
+             "ysv"+"wardana", "@gma"+"il.com", "api_"+"key", "pass"+"word:", "tok"+"en:"]
+    hits = [t for t in terms if t in text]
     return not hits, f"ditemukan: {hits}" if hits else "seluruh file repo bersih"
 
 @assertion("contains_historical_label")
@@ -85,8 +93,20 @@ def _(case):
     cli = os.environ.get("CANVA_CLI") or shutil.which("canva")
     if not cli:
         return None, "CLI canva tidak ditemukan (set CANVA_CLI)"
-    out = subprocess.run([cli, "status"], capture_output=True, text=True, timeout=30).stdout
-    return "connected" in out, ""
+    try:
+        r = subprocess.run([cli, "status"], capture_output=True, text=True, timeout=30)
+    except FileNotFoundError:
+        return None, f"CLI tidak ditemukan di path: {cli}"
+    except subprocess.TimeoutExpired:
+        return False, "status timeout 30 detik"
+    if r.returncode != 0:
+        return False, f"exit code {r.returncode}: {r.stderr.strip()[:120]}"
+    import json
+    try:
+        status = json.loads(r.stdout).get("status", "")
+    except (ValueError, AttributeError):
+        return False, "output status bukan JSON valid"
+    return status == "connected", f"status={status}"
 
 def main():
     cases = load_cases(os.path.join(ROOT, "tests", "test_cases.yaml"))

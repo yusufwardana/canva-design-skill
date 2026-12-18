@@ -24,3 +24,7 @@ assertion) dan `tests/run_tests.py` yang menghasilkan laporan
 PASS/FAIL/SKIP. Hasil jalan 18 Des 2026: T01–T07 PASS, T08–T10 SKIP
 (manual: prompt injection, konsistensi multi-page, edit commit —
 belum dijalankan, tidak diklaim lulus).
+
+Runner memakai PyYAML (`pip install pyyaml`) dengan validasi skema:
+field wajib, ID unik, tipe dikenal. CLI Canva dari env `CANVA_CLI`
+atau PATH.
