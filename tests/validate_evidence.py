@@ -6,7 +6,9 @@ ok = True
 for path in sorted(glob.glob("tests/evidence/*.json")):
     data = json.load(open(path, encoding="utf-8"))
     try:
-        datetime.fromisoformat(data["timestamp"])
+        ts = datetime.fromisoformat(data["timestamp"])
+        if ts.tzinfo is None:
+            raise ValueError("timestamp tanpa zona waktu")
     except Exception:
         print(f"FAIL {path}: timestamp tidak valid"); ok = False
     if not data.get("skill_version") or not data.get("design_id"):
@@ -23,10 +25,20 @@ for path in sorted(glob.glob("tests/evidence/*.json")):
 # integritas: hash manifest harus cocok bila ada
 import os
 manifest = "tests/evidence/manifest.sha256"
-if os.path.exists(manifest):
+if not os.path.exists(manifest):
+    print("FAIL integritas: manifest.sha256 hilang")
+    sys.exit(1)
+if True:
     listed = set()
     for line in open(manifest):
-        listed.add(line.split()[1])
+        parts = line.split()
+        if len(parts) != 2 or len(parts[0]) != 64:
+            print(f"FAIL integritas: baris manifest tidak valid: {line.strip()}")
+            sys.exit(1)
+        if parts[1] in listed:
+            print(f"FAIL integritas: entri duplikat {parts[1]}")
+            sys.exit(1)
+        listed.add(parts[1])
     actual_files = set(glob.glob("tests/evidence/*.json"))
     if listed != actual_files:
         print(f"FAIL integritas: file hilang/tambahan {listed ^ actual_files}")
