@@ -1,17 +1,27 @@
 # canva-design-skill
 
-Skill untuk agen AI (Muse) membuat desain lewat MCP resmi Canva tanpa memakai kredit AI Canva.
+Canva Design Agent: skill modular untuk agen AI membuat dan mengedit
+desain profesional lewat MCP resmi Canva, hemat kredit AI.
 
-## Alur
+## Struktur
 
-1. Pengguna memberi link Canva.
-2. Agen memodifikasi desain dengan aset yang sudah ada di Canva (salin + edit, bukan generate AI).
-3. Audit dengan kaidah graphic design: hierarki, kontras, alignment, white space, tipografi, warna, keseimbangan, isi.
-4. Render/ekspor di Canva.
-5. Output disimpan di workspace.
+- `SKILL.md` — instruksi utama dan workflow inti
+- `references/` — design principles, typography, color, layout, brand,
+  Canva MCP reference, quality assurance, security
+- `workflows/` — poster/flyer, presentasi, carousel Instagram, banner
+- `tests/` — status pengujian aktual
+- `examples/` — contoh panggilan
 
-Aturan keras: jangan pakai kredit AI, jangan terpaku satu template, satu perintah satu desain, selalu laporkan pemakaian kredit.
+## Instalasi
 
-Detail lengkap ada di [SKILL.md](SKILL.md).
+Salin folder ini ke direktori skill agenmu (mis. `~/workspace/custom-skills/canva-design/`),
+hubungkan akun Canva lewat OAuth konektor agen, lalu panggil
+`/canva-design <kebutuhan>` atau kirim link Canva.
 
-Dibuat oleh COSMICLABS, 18 Desember 2026. Lisensi MIT.
+## Prinsip
+
+Template dan aset yang ada dipakai dulu; fitur AI berbayar hanya atas
+izin eksplisit. Edit sebagai draf, audit skor QC minimum 80, pratinjau,
+simpan sesudah persetujuan, ekspor ke workspace.
+
+Lisensi MIT.
