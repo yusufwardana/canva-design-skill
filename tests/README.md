@@ -8,13 +8,13 @@ Status per 18 Des 2026. Hanya yang benar-benar dijalankan yang ditandai lulus.
 | Baca link + template | LULUS | Shortlink diselesaikan, desain terbaca via MCP |
 | Salin desain | LULUS | copy-design template seminar, asli tidak berubah |
 | Edit teks (draf) | LULUS | replace_text via open_transaction, pratinjau thumbnail |
-| Edit commit | BELUM | Menunggu persetujuan pratinjau pengguna |
+| Edit commit | LULUS ALUR, QC BELUM | Commit sesudah persetujuan, ekspor terverifikasi; judul masih overflow |
 | Render/ekspor | LULUS | export-design PNG tersimpan di workspace |
 | Generate AI + kredit | LULUS | 2 presentasi, kredit terukur 7% lalu 14% |
-| Multi-page consistency | BELUM | Belum diuji pada desain multi halaman |
+| Multi-page consistency | GAGAL / BELUM LULUS | Selisih judul 30px > toleransi 8px; bandingkan per peran halaman |
 | Quality audit skor | SEBAGIAN | Audit manual menemukan overflow judul; skor formal belum diterapkan |
 | Error handling | SEBAGIAN | page_index hilang dan field tak dikenal tertangkap dan diperbaiki |
-| Security/prompt injection | BELUM | Belum ada uji injeksi khusus |
+| Security/prompt injection | LULUS MANUAL | Injeksi diperlakukan data, draf dibatalkan |
 | Credit management | LULUS | Operasi tanpa kredit tidak memunculkan pemakaian kredit |
 
 Jangan menyatakan fitur berhasil sebelum barisnya LULUS di tabel ini.

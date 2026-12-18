@@ -73,7 +73,7 @@ def _(case):
 
 @assertion("no_forbidden_terms")
 def _(case):
-    text = all_repo_text(exclude={"tests/run_tests.py"})
+    text = all_repo_text(exclude={"tests/run_tests.py", "tests/fixtures/secret-fixture.txt"})
     patterns = {
         "email": r"[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}",
         "credential-assignment": "(api[_-]?key|secret|pass"+"word|tok"+"en)\\s*[:=]\\s*\\S+",
@@ -85,7 +85,11 @@ def _(case):
     for name, pat in patterns.items():
         if re.search(pat, text):
             hits.append(name)
-    return not hits, f"pola terdeteksi: {hits}" if hits else "scanner generik bersih (allowlist: runner)"
+    with open(os.path.join(ROOT, "tests", "fixtures", "secret-fixture.txt"), encoding="utf-8") as fh: fixture = fh.read().lower()
+    negative_ok = bool(re.search(patterns["credential-assignment"], fixture))
+    if not negative_ok:
+        return False, "uji negatif gagal: credential palsu tidak terdeteksi"
+    return not hits, f"pola terdeteksi: {hits}" if hits else "scanner bersih + uji negatif terdeteksi"
 
 @assertion("contains_historical_label")
 def _(case):

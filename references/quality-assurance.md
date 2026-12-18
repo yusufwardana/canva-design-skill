@@ -35,3 +35,25 @@ Skor 0–100, minimum layak **80**. Dua jenis skor, jangan dicampur:
 
 Laporan QC menyebut: skor total, rincian aspek, mana pengukuran mana
 inspeksi, temuan, perbaikan, skor sesudah perbaikan.
+
+## Bukti pengukuran JSON
+
+Setiap audit QC menyimpan bukti yang bisa diaudit ulang:
+
+```json
+{
+  "design_id": "...",
+  "score_total": 0,
+  "score_type": "pengukuran|inspeksi|gabungan",
+  "aspects": {"hierarchy": 0, "typography": 0, "color": 0,
+    "composition": 0, "alignment": 0, "readability": 0,
+    "brand": 0, "impact": 0},
+  "measurements": {"margin_px": 0, "contrast_ratio": 0,
+    "overflow": false, "title_left_variance_px": 0},
+  "page_roles": {"cover": [1], "content": [2,3], "closing": [8]},
+  "findings": [], "fixes": []
+}
+```
+
+Konsistensi antarhalaman dibandingkan per peran halaman (cover,
+pembuka bab, isi, penutup), bukan semua halaman membabi buta.
