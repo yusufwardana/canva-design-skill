@@ -45,3 +45,7 @@ T07-cli-auth-status hanya memeriksa status autentikasi CLI
 (`canva status`). Bukti operasi MCP terpisah: read-only search/read
 di baris tabel baca link; copy di baris salin desain; edit/commit/
 export di T10. Masing-masing dengan bukti sendiri, bukan klaim gabungan.
+
+CI GitHub Actions belum terpasang: token push tidak punya scope
+workflow. File workflow siap dipasang manual oleh pemilik repo;
+sampai itu terjadi, hasil runner adalah laporan lokal, bukan bukti CI.
