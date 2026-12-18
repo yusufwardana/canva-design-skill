@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
 """Validasi struktur dan konsistensi skor file tests/evidence/*.json."""
-import glob, json, sys
+import glob, hashlib, json, sys
+from datetime import datetime
 ok = True
 for path in sorted(glob.glob("tests/evidence/*.json")):
     data = json.load(open(path, encoding="utf-8"))
+    try:
+        datetime.fromisoformat(data["timestamp"])
+    except Exception:
+        print(f"FAIL {path}: timestamp tidak valid"); ok = False
+    if not data.get("skill_version") or not data.get("design_id"):
+        print(f"FAIL {path}: versi skill/identitas desain kosong"); ok = False
     if "aspects" in data:
         total = sum(data["aspects"].values())
         if total != data.get("score_total"):
@@ -14,3 +21,15 @@ for path in sorted(glob.glob("tests/evidence/*.json")):
     else:
         print(f"PASS {path}: struktur JSON valid")
 sys.exit(0 if ok else 1)
+
+# integritas: hash manifest harus cocok bila ada
+import os
+manifest = "tests/evidence/manifest.sha256"
+if os.path.exists(manifest):
+    for line in open(manifest):
+        digest, path = line.split()
+        actual = hashlib.sha256(open(path, "rb").read()).hexdigest()
+        if actual != digest:
+            print(f"FAIL integritas {path}: hash berubah sesudah pengujian")
+            sys.exit(1)
+    print("PASS integritas evidence: hash cocok")
