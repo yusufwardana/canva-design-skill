@@ -4,7 +4,13 @@ import glob, hashlib, json, sys
 from datetime import datetime
 ok = True
 for path in sorted(glob.glob("tests/evidence/*.json")):
-    data = json.load(open(path, encoding="utf-8"))
+    from pathlib import Path
+    if Path("tests/evidence").resolve() not in Path(path).resolve().parents:
+        print(f"FAIL integritas: symlink keluar evidence {path}"); sys.exit(1)
+    try:
+        data = json.load(open(path, encoding="utf-8"))
+    except Exception as e:
+        print(f"FAIL {path}: JSON tidak valid ({e})"); sys.exit(1)
     try:
         ts = datetime.fromisoformat(data["timestamp"])
         if ts.tzinfo is None:
