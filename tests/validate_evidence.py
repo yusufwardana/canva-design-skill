@@ -23,10 +23,10 @@ for path in sorted(glob.glob("tests/evidence/*.json")):
         print(f"FAIL {path}: versi skill/identitas desain kosong"); ok = False
     if "aspects" in data:
         if not isinstance(data["aspects"], dict) or not all(
-                isinstance(x, (int, float)) and 0 <= x <= 100
+                isinstance(x, (int, float)) and not isinstance(x, bool) and 0 <= x <= 100
                 for x in data["aspects"].values()):
             print(f"FAIL {path}: aspects harus object angka 0-100"); sys.exit(1)
-        if not isinstance(data.get("score_total"), (int, float)):
+        if not isinstance(data.get("score_total"), (int, float)) and not isinstance(data.get("score_total"), bool):
             print(f"FAIL {path}: score_total harus angka"); sys.exit(1)
         total = sum(data["aspects"].values())
         if total != data.get("score_total"):
