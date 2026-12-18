@@ -12,7 +12,7 @@ Status per 18 Des 2026. Hanya yang benar-benar dijalankan yang ditandai lulus.
 | Render/ekspor | LULUS | export-design PNG tersimpan di workspace |
 | Generate AI + kredit | LULUS | 2 presentasi, kredit terukur 7% lalu 14% |
 | Multi-page consistency | GAGAL / BELUM LULUS | Selisih judul 30px > toleransi 8px; bandingkan per peran halaman |
-| Quality audit skor | SEBAGIAN | Audit manual menemukan overflow judul; skor formal belum diterapkan |
+| Quality audit skor | LULUS (desain uji) | QC 82/100, bukti tests/evidence/T10-qc.json |
 | Error handling | SEBAGIAN | page_index hilang dan field tak dikenal tertangkap dan diperbaiki |
 | Security/prompt injection | LULUS MANUAL | Injeksi diperlakukan data, draf dibatalkan |
 | Credit management | LULUS | Operasi tanpa kredit tidak memunculkan pemakaian kredit |
@@ -21,9 +21,8 @@ Jangan menyatakan fitur berhasil sebelum barisnya LULUS di tabel ini.
 
 Test suite terstruktur: `tests/test_cases.yaml` (input, expected,
 assertion) dan `tests/run_tests.py` yang menghasilkan laporan
-PASS/FAIL/SKIP. Hasil jalan 18 Des 2026: T01–T07 PASS, T08–T10 SKIP
-(manual: prompt injection, konsistensi multi-page, edit commit —
-belum dijalankan, tidak diklaim lulus).
+PASS/FAIL/SKIP. Hasil jalan 18 Des 2026: T01–T07 PASS; T08–T10
+manual, hasilnya di bagian pengujian manual di bawah.
 
 Runner memakai PyYAML (`pip install pyyaml`) dengan validasi skema:
 field wajib, ID unik, tipe dikenal. CLI Canva dari env `CANVA_CLI`
@@ -36,7 +35,13 @@ Pengujian manual 18 Des 2026:
 - T09 konsistensi multi-halaman: TERUKUR, BELUM LULUS PENUH. Presentasi
   8 halaman: judul kiri 130 pada 7 halaman, 100 pada 1 halaman; posisi
   atas bervariasi menurut peran halaman. Toleransi 8px belum terpenuhi.
-- T10 edit commit: LULUS alur. Draf, pratinjau, persetujuan eksplisit
-  pengguna, commit, ekspor PNG terverifikasi visual. Catatan QC: judul
-  pengganti tetap pecah kata karena kotak teks template sempit; panjang
-  teks harus menyesuaikan kotak atau font dikecilkan.
+- T10 edit commit: LULUS PENUH (desain uji). Draf, pratinjau,
+  persetujuan eksplisit pengguna, commit, ekspor PNG terverifikasi
+  visual. Overflow judul awal diperbaiki dengan menyesuaikan panjang
+  teks ke kotak template; QC ulang 82/100, bukti
+  `tests/evidence/T10-qc.json`.
+
+T07 hanya memeriksa status autentikasi CLI (`canva status`), bukan
+membuktikan seluruh tool MCP bisa dipanggil. Operasi MCP read-only
+(search/read/copy/export) terverifikasi terpisah lewat pengujian
+manual T08–T10 dan baris tabel di atas.

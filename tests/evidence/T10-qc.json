@@ -1,0 +1,26 @@
+{
+  "design_id": "DAHeDlOPJq0",
+  "score_total": 82,
+  "score_type": "gabungan",
+  "aspects": {
+    "hierarchy": 13,
+    "typography": 12,
+    "color": 12,
+    "composition": 11,
+    "alignment": 10,
+    "readability": 9,
+    "brand": 7,
+    "impact": 8
+  },
+  "measurements": {
+    "overflow": false,
+    "title": "Tenaga Solo",
+    "title_lines": 2
+  },
+  "findings": [
+    "Konten template contoh belum diganti seluruhnya; ini desain uji, bukan final produk"
+  ],
+  "fixes": [
+    "Judul disesuaikan panjang teks dengan kotak, overflow hilang"
+  ]
+}

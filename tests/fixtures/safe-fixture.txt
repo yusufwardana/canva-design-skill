@@ -1,0 +1,1 @@
+Dokumentasi aman: jangan menulis kredensial asli di repo.

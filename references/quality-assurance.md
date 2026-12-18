@@ -57,3 +57,9 @@ Setiap audit QC menyimpan bukti yang bisa diaudit ulang:
 
 Konsistensi antarhalaman dibandingkan per peran halaman (cover,
 pembuka bab, isi, penutup), bukan semua halaman membabi buta.
+
+Algoritma T09: untuk tiap halaman catat `page_role`
+(cover/pembuka/isi/penutup), `element_type` (judul/footer/margin),
+posisi aktual (left/top), posisi referensi = median elemen sejenis
+dalam peran yang sama, dan deviasi = |aktual - referensi|.
+Lulus bila deviasi maksimum elemen sejenis seperan <= 8 px.

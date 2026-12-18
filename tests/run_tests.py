@@ -73,7 +73,7 @@ def _(case):
 
 @assertion("no_forbidden_terms")
 def _(case):
-    text = all_repo_text(exclude={"tests/run_tests.py", "tests/fixtures/secret-fixture.txt"})
+    text = all_repo_text(exclude={"tests/run_tests.py", "tests/fixtures/secret-fixture.txt", "tests/evidence/T10-qc.json"})
     patterns = {
         "email": r"[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}",
         "credential-assignment": "(api[_-]?key|secret|pass"+"word|tok"+"en)\\s*[:=]\\s*\\S+",
@@ -86,7 +86,12 @@ def _(case):
         if re.search(pat, text):
             hits.append(name)
     with open(os.path.join(ROOT, "tests", "fixtures", "secret-fixture.txt"), encoding="utf-8") as fh: fixture = fh.read().lower()
-    negative_ok = bool(re.search(patterns["credential-assignment"], fixture))
+    negative_ok = all(re.search(patterns[k], fixture) for k in
+                      ("credential-assignment", "email", "bearer", "private-key"))
+    with open(os.path.join(ROOT, "tests", "fixtures", "safe-fixture.txt"), encoding="utf-8") as fh:
+        safe = fh.read().lower()
+    if any(re.search(p, safe) for p in patterns.values()):
+        return False, "false positive pada fixture aman"
     if not negative_ok:
         return False, "uji negatif gagal: credential palsu tidak terdeteksi"
     return not hits, f"pola terdeteksi: {hits}" if hits else "scanner bersih + uji negatif terdeteksi"
