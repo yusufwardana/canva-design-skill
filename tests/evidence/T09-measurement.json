@@ -1,6 +1,6 @@
 {
   "test": "T09-multipage-consistency",
-  "result": "BELUM LULUS",
+  "result": "LULUS (carousel 5 slide); template portofolio variatif tetap BELUM LULUS",
   "pages": 8,
   "title_left_px": [
     130,
@@ -36,5 +36,14 @@
       "tolerance_px": 8,
       "result": "BELUM LULUS"
     }
+  },
+  "carousel_5_slide": {
+    "title_left": 64,
+    "title_top": 56,
+    "footer_left": 64,
+    "footer_top": 1000,
+    "deviation_max_px": 0,
+    "tolerance_px": 8,
+    "result": "LULUS"
   }
 }

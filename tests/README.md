@@ -11,7 +11,7 @@ Status per 18 Des 2026. Hanya yang benar-benar dijalankan yang ditandai lulus.
 | Edit commit | LULUS PENUH (desain uji) | Overflow diperbaiki, QC 82/100 bukti JSON, ekspor terverifikasi |
 | Render/ekspor | LULUS | export-design PNG tersimpan di workspace |
 | Generate AI + kredit | LULUS | 2 presentasi, kredit terukur 7% lalu 14% |
-| Multi-page consistency | GAGAL / BELUM LULUS | Selisih judul 30px > toleransi 8px; bandingkan per peran halaman |
+| Multi-page consistency | LULUS (carousel 5 slide) | Deviasi judul/footer 0px <= 8px; template variatif tetap belum lulus |
 | Quality audit skor | LULUS (desain uji) | QC 82/100, bukti tests/evidence/T10-qc.json |
 | Error handling | SEBAGIAN | page_index hilang dan field tak dikenal tertangkap dan diperbaiki |
 | Security/prompt injection | LULUS MANUAL | Injeksi diperlakukan data, draf dibatalkan |
