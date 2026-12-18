@@ -18,3 +18,9 @@ Status per 18 Des 2026. Hanya yang benar-benar dijalankan yang ditandai lulus.
 | Credit management | LULUS | Operasi tanpa kredit tidak memunculkan pemakaian kredit |
 
 Jangan menyatakan fitur berhasil sebelum barisnya LULUS di tabel ini.
+
+Test suite terstruktur: `tests/test_cases.yaml` (input, expected,
+assertion) dan `tests/run_tests.py` yang menghasilkan laporan
+PASS/FAIL/SKIP. Hasil jalan 18 Des 2026: T01–T07 PASS, T08–T10 SKIP
+(manual: prompt injection, konsistensi multi-page, edit commit —
+belum dijalankan, tidak diklaim lulus).

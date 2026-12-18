@@ -1,38 +1,51 @@
 # Canva MCP Reference
 
-Server resmi: https://mcp.canva.com/mcp (OAuth). Tool yang terverifikasi
-tersedia pada konektor Muse per 18 Des 2026 — selalu cek daftar tool
-server yang terhubung sebelum memakai; daftar ini bukan jaminan.
+Server resmi: https://mcp.canva.com/mcp (OAuth). Status per 18 Des 2026
+pada konektor Muse. Selalu cek daftar tool server yang terhubung
+sebelum memakai; tool tak terdaftar dianggap tidak tersedia.
 
-## Tanpa kredit AI (terbukti)
+Status: **TERVERIFIKASI** = dijalankan nyata dan hasilnya diperiksa.
+**TERSEDIA** = ada di daftar tool, belum dijalankan. **BELUM DIUJI**
+= tersedia tapi alurnya belum dibuktikan. **TIDAK TERSEDIA** = tidak
+ada di daftar tool.
 
-- `search-designs`, `read-design` — cari dan baca desain.
-- `copy-design` — salin desain; asli tidak berubah.
-- `edit-design` — edit dalam transaksi. Penanda elemen didapat dari
-  `read-design` + `open_transaction: true` + `filter.fields` memuat
-  `design_content` dan `thumbnails`: keluar `transaction_id` dan
-  `locator_id` (`PB...-LB...`) tiap elemen. Baca biasa tidak memberi
-  penanda. Edit dengan `finalize: "keep_open"` + `page_index`;
-  pratinjau dulu, `finalize: "commit"` tanpa operasi hanya sesudah
-  persetujuan pengguna, `finalize: "cancel"` untuk batal.
-- `export-design` + `get-export-formats` — render PNG/JPG/PDF/PPTX/GIF/MP4.
-- `get-assets`, `list-brand-kits`, `search-brand-templates`,
-  `resize-design`, `merge-designs` (perlu persetujuan eksplisit,
-  menghapus halaman permanen).
+| Tool | Status | Kredit AI | Catatan |
+|---|---|---|---|
+| search-designs | TERVERIFIKASI | tidak | |
+| read-design | TERVERIFIKASI | tidak | open_transaction memberi locator_id |
+| copy-design | TERVERIFIKASI | tidak | asli tidak berubah |
+| edit-design | TERVERIFIKASI (draf) | tidak | commit menunggu persetujuan pratinjau |
+| export-design | TERVERIFIKASI | tidak | PNG terbukti |
+| get-export-formats | TERVERIFIKASI | tidak | |
+| create-design | TERVERIFIKASI | ya | data historis di bawah |
+| get-create-design-async-job | TERVERIFIKASI | tidak | |
+| get-assets | TERSEDIA | tidak | |
+| list-brand-kits | TERVERIFIKASI | tidak | |
+| search-brand-templates | TERVERIFIKASI | tidak | hasil kosong pada akun uji |
+| create-design-from-brand-template | BELUM DIUJI | tidak diketahui | syarat: brand template milik organisasi; belum ada template untuk diuji |
+| create-brand-template-draft | BELUM DIUJI | tidak diketahui | |
+| publish-brand-template | BELUM DIUJI | tidak | hanya atas perintah eksplisit |
+| resize-design | TERSEDIA | tidak | membuat desain baru |
+| merge-designs | TERSEDIA | tidak | persetujuan eksplisit; hapus halaman permanen |
+| generate-image | TERSEDIA | ya | izin eksplisit dulu |
+| remove-background | TERSEDIA | ya | izin eksplisit dulu |
+| separate-image-layers | TERSEDIA | ya | izin eksplisit dulu |
+| upload-asset-from-url | TERSEDIA | tidak | hanya URL HTTPS publik |
+| import-design-from-url | TERSEDIA | tidak | hanya URL HTTPS publik |
+| comment-on-design / list-comments | TERSEDIA | tidak | hanya bila diminta |
+| folder tools | TERSEDIA | tidak | |
 
-## Makan kredit AI (izin eksplisit dulu)
+## Data historis kredit (bukan tarif)
 
-- `create-design` — generate desain dari brief. Terukur ±7% kuota per
-  presentasi (18 Des 2026). Satu perintah = satu desain; jangan buat
-  desain kedua untuk perbaikan tanpa izin.
-- `generate-image`, `remove-background`, `separate-image-layers`.
+18 Des 2026, satu akun uji: presentasi generate pertama melaporkan
+pemakaian kuota AI 7%, presentasi kedua 14% kumulatif. Itu bukti dua
+pengujian tersebut, **bukan jaminan** tiap presentasi menghabiskan 7%.
+Kredit selalu dilaporkan dari field aktual respons MCP; bila field
+tidak ada, laporkan "tidak tersedia", jangan mengarang.
 
 ## Batasan
 
-- File lokal tidak bisa diunggah langsung; upload hanya URL HTTPS
-  publik. Jangan publikasikan file lokal demi mengunggahnya.
-- `create-design` tidak menerapkan brand template; template dipakai
-  lewat `references`, atau `create-design-from-brand-template`.
-- Job async: hormati `wait_seconds` dan `continuation_token` terbaru;
-  jangan mulai pembuatan pengganti saat job berjalan.
+- File lokal tidak bisa diunggah langsung; jangan publikasikan file
+  lokal demi mengunggahnya.
+- Job async: hormati wait_seconds dan continuation_token terbaru.
 - Kena batas kuota/moderasi: berhenti dan laporkan.

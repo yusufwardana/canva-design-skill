@@ -33,8 +33,9 @@ Skill modular untuk agen AI. Instruksi utama di file ini; detail di
 4. Kembangkan konsep visual (boleh dari referensi/template, jangan
    terpaku satu template).
 5. Tentukan layout, tipografi, warna, elemen visual
-   (`references/design-principles.md`, `typography.md`, `color.md`,
-   `layout.md`, `brand.md`).
+   (`references/design-principles.md`, `references/typography.md`,
+   `references/color.md`, `references/layout.md`, `references/brand.md`,
+   `references/art-direction.md`).
 6. Buat atau edit desain melalui Canva MCP
    (`references/canva-mcp.md`). Salin template dulu, jangan ubah aslinya.
 7. Visual quality audit dengan skor 0–100.
