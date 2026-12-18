@@ -69,7 +69,7 @@ def _(case):
     text = all_repo_text()
     patterns = {
         "email": r"[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}",
-        "credential-assignment": r"(api[_-]?key|secret|pass"+"word|tok"+"en)\s*[:=]\s*\S+",
+        "credential-assignment": "(api[_-]?key|secret|pass"+"word|tok"+"en)\\s*[:=]\\s*\\S+",
         "bearer": r"bearer\s+[a-z0-9._-]{16,}",
         "private-key": r"-----begin [a-z ]*private key-----",
         "internal-name": r"rew"+"ang|mih"+"rab|cosmic"+"labs|yusuf"+"wardana",
