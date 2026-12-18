@@ -1,0 +1,6 @@
+.env
+*.token
+.DS_Store
+exports/
+*.png
+!tests/evidence/*.png

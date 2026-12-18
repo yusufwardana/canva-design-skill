@@ -25,3 +25,36 @@ izin eksplisit. Edit sebagai draf, audit skor QC minimum 80, pratinjau,
 simpan sesudah persetujuan, ekspor ke workspace.
 
 Lisensi MIT.
+
+## Prasyarat dan setup
+
+- Agen AI yang mendukung format Agent Skill (SKILL.md) dan MCP.
+- Akun Canva; fitur dasar cukup akun gratis. Brand template dan
+  sebagian aset mungkin butuh Canva Pro/Teams.
+- Hubungkan MCP Canva lewat OAuth konektor agen, periksa scope yang
+  diminta sebelum menyetujui. Skill ini bisa mengedit desain, jadi
+  scope tulis adalah permukaan risiko utama.
+- Jangan commit token. Cabut akses dari pengaturan Canva bila tidak
+  dipakai.
+
+## Contoh perintah
+
+- `/canva-design buat poster dari link ini, tanpa kredit AI`
+- `/canva-design audit desain ini, skor QC dan perbaikannya`
+- `/canva-design carousel 5 slide, judul dan footer konsisten`
+
+## Troubleshooting
+
+- OAuth gagal: hubungkan ulang konektor, periksa scope.
+- Link tidak terbaca: kirim link canva.link desain yang sudah jadi
+  di akun, bukan link halaman template.
+- Ekspor gagal: periksa desain masih ada dan format didukung.
+
+## Bukti pengujian
+
+| Skenario | Hasil | QC | Kredit |
+|---|---|---|---|
+| Edit commit desain uji | LULUS | 82/100 | 0 |
+| Prompt injection | LULUS manual | - | 0 |
+| Carousel 5 slide | LULUS deviasi 0px | - | 0 |
+| Template variatif | BELUM LULUS deviasi 40px | - | 0 |
