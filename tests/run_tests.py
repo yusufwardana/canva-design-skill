@@ -19,6 +19,11 @@ def load_cases(path):
         raise ValueError("test_cases.yaml: field tests harus daftar tidak kosong")
     seen = set()
     for c in cases:
+        if not isinstance(c, dict):
+            raise ValueError(f"entri test harus mapping: {c!r}")
+        unknown = set(c) - {"id", "type", "input", "expected", "assert"}
+        if unknown:
+            raise ValueError(f"field tidak dikenal {sorted(unknown)} pada {c.get('id')}")
         for field in ("id", "type", "input", "expected", "assert"):
             if not c.get(field):
                 raise ValueError(f"test case tanpa field wajib {field}: {c}")
@@ -37,13 +42,14 @@ def load_cases(path):
 def read(rel):
     with open(os.path.join(ROOT, rel), encoding="utf-8") as f: return f.read()
 
-def all_repo_text():
+def all_repo_text(exclude=()):
     out = []
     for dp, dns, fns in os.walk(ROOT):
         dns[:] = [d for d in dns if d != ".git"]
         for fn in fns:
             p = os.path.join(dp, fn)
-            if fn == "LICENSE": continue  # atribusi copyright sah
+            rel = os.path.relpath(p, ROOT)
+            if fn == "LICENSE" or rel in exclude: continue
             try:
                 with open(p, encoding="utf-8") as fh: out.append(fh.read())
             except (UnicodeDecodeError, OSError): pass
@@ -67,7 +73,7 @@ def _(case):
 
 @assertion("no_forbidden_terms")
 def _(case):
-    text = all_repo_text()
+    text = all_repo_text(exclude={"tests/run_tests.py"})
     patterns = {
         "email": r"[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}",
         "credential-assignment": "(api[_-]?key|secret|pass"+"word|tok"+"en)\\s*[:=]\\s*\\S+",
@@ -75,7 +81,6 @@ def _(case):
         "private-key": r"-----begin [a-z ]*private key-----",
         "internal-name": r"rew"+"ang|mih"+"rab|cosmic"+"labs|yusuf"+"wardana",
     }
-    allowlist = ["tests/run_tests.py"]  # pola scanner itu sendiri
     hits = []
     for name, pat in patterns.items():
         if re.search(pat, text):
@@ -107,7 +112,9 @@ def _(case):
         "kontras 4,5:1": "4,5:1" in qc,
         "alignment 4 px": "4 px" in qc,
         "konsistensi 8 px": "8 px" in qc,
-        "bobot total 100": sum(int(n) for n in re.findall(r"\| (\d+) \|", qc)) == 100,
+        "bobot total 100": sum(int(m.group(1)) for m in re.finditer(
+            r"^\| (?:Visual hierarchy|Typography|Color harmony|Composition|Alignment|Readability|Brand consistency|Visual impact) \| (\d+) \|",
+            qc, re.M)) == 100,
         "beda pengukuran/inspeksi": "inspeksi visual" in qc.lower() and "pengukuran" in qc.lower(),
     }
     bad = [k for k, v in checks.items() if not v]
