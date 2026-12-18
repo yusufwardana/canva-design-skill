@@ -32,7 +32,13 @@ if True:
     listed = set()
     for line in open(manifest):
         parts = line.split()
-        if len(parts) != 2 or len(parts[0]) != 64:
+        if len(parts) != 2 or len(parts[0]) != 64 or any(c not in "0123456789abcdef" for c in parts[0].lower()):
+            print(f"FAIL integritas: hash bukan heksadesimal: {line.strip()}")
+            sys.exit(1)
+        if not parts[1].startswith("tests/evidence/") or ".." in parts[1]:
+            print(f"FAIL integritas: path di luar evidence: {parts[1]}")
+            sys.exit(1)
+        if False:
             print(f"FAIL integritas: baris manifest tidak valid: {line.strip()}")
             sys.exit(1)
         if parts[1] in listed:
