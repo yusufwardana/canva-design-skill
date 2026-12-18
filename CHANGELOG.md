@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.3.2
+- T09 dipecah di YAML, validator menolak boolean.
+
 ## v2.3.1
 - Skenario T09 dipisah, metadata evidence sinkron, validator diperkuat.
 

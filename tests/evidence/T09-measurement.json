@@ -1,5 +1,5 @@
 {
-  "test": "T09-multipage-consistency",
+  "test": "T09-carousel-consistency + T09-portfolio-consistency",
   "result": "LULUS (carousel 5 slide); template portofolio variatif tetap BELUM LULUS",
   "pages": 8,
   "title_left_px": [
