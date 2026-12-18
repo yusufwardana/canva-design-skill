@@ -30,7 +30,7 @@ def load_cases(path):
         if c["id"] in seen:
             raise ValueError(f"ID test duplikat: {c['id']}")
         seen.add(c["id"])
-        if c["type"] not in ("static", "cli-check", "cli-check", "manual"):
+        if c["type"] not in ("static", "cli-check", "manual"):
             raise ValueError(f"tipe test tidak dikenal: {c['type']}")
         for field in ("id", "type", "input", "expected", "assert"):
             if not isinstance(c[field], str) or not c[field].strip():
