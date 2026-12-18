@@ -1,0 +1,18 @@
+{
+  "test": "T09-multipage-consistency",
+  "result": "BELUM LULUS",
+  "pages": 8,
+  "title_left_px": [
+    130,
+    130,
+    130,
+    100,
+    130,
+    130,
+    130,
+    130
+  ],
+  "deviation_max_px": 30,
+  "tolerance_px": 8,
+  "note": "dibandingkan tanpa pemisahan peran pada pengukuran awal; algoritma peran sudah didokumentasikan"
+}
