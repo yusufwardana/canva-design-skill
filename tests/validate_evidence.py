@@ -24,6 +24,13 @@ for path in sorted(glob.glob("tests/evidence/*.json")):
 import os
 manifest = "tests/evidence/manifest.sha256"
 if os.path.exists(manifest):
+    listed = set()
+    for line in open(manifest):
+        listed.add(line.split()[1])
+    actual_files = set(glob.glob("tests/evidence/*.json"))
+    if listed != actual_files:
+        print(f"FAIL integritas: file hilang/tambahan {listed ^ actual_files}")
+        sys.exit(1)
     for line in open(manifest):
         digest, path = line.split()
         actual = hashlib.sha256(open(path, "rb").read()).hexdigest()
