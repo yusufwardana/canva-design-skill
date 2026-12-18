@@ -22,6 +22,12 @@ for path in sorted(glob.glob("tests/evidence/*.json")):
     if not data.get("skill_version") or not data.get("design_id"):
         print(f"FAIL {path}: versi skill/identitas desain kosong"); ok = False
     if "aspects" in data:
+        if not isinstance(data["aspects"], dict) or not all(
+                isinstance(x, (int, float)) and 0 <= x <= 100
+                for x in data["aspects"].values()):
+            print(f"FAIL {path}: aspects harus object angka 0-100"); sys.exit(1)
+        if not isinstance(data.get("score_total"), (int, float)):
+            print(f"FAIL {path}: score_total harus angka"); sys.exit(1)
         total = sum(data["aspects"].values())
         if total != data.get("score_total"):
             print(f"FAIL {path}: total aspek {total} != score_total {data.get('score_total')}")
@@ -45,9 +51,6 @@ if True:
             sys.exit(1)
         if not parts[1].startswith("tests/evidence/") or ".." in parts[1]:
             print(f"FAIL integritas: path di luar evidence: {parts[1]}")
-            sys.exit(1)
-        if False:
-            print(f"FAIL integritas: baris manifest tidak valid: {line.strip()}")
             sys.exit(1)
         from pathlib import Path
         resolved = Path(parts[1]).resolve()
