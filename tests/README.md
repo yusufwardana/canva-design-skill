@@ -41,7 +41,7 @@ Pengujian manual 18 Des 2026:
   teks ke kotak template; QC ulang 82/100, bukti
   `tests/evidence/T10-qc.json`.
 
-T07 hanya memeriksa status autentikasi CLI (`canva status`), bukan
-membuktikan seluruh tool MCP bisa dipanggil. Operasi MCP read-only
-(search/read/copy/export) terverifikasi terpisah lewat pengujian
-manual T08–T10 dan baris tabel di atas.
+T07-cli-auth-status hanya memeriksa status autentikasi CLI
+(`canva status`). Bukti operasi MCP terpisah: read-only search/read
+di baris tabel baca link; copy di baris salin desain; edit/commit/
+export di T10. Masing-masing dengan bukti sendiri, bukan klaim gabungan.

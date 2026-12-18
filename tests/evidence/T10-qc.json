@@ -13,14 +13,23 @@
     "impact": 8
   },
   "measurements": {
-    "overflow": false,
-    "title": "Tenaga Solo",
-    "title_lines": 2
+    "overflow_before": true,
+    "overflow_after": false,
+    "title_before": "Rewang Solo",
+    "title_after": "Tenaga Solo",
+    "title_lines": 2,
+    "margin_note": "tidak diukur numerik; inspeksi visual thumbnail",
+    "contrast_note": "tidak diukur numerik; teks biru tua di latar terang",
+    "alignment_note": "judul rata kiri mengikuti template"
   },
   "findings": [
     "Konten template contoh belum diganti seluruhnya; ini desain uji, bukan final produk"
   ],
   "fixes": [
     "Judul disesuaikan panjang teks dengan kotak, overflow hilang"
-  ]
+  ],
+  "score_breakdown": {
+    "pengukuran": "overflow biner sebelum/sesudah",
+    "inspeksi_visual": "delapan aspek dinilai dari thumbnail ekspor"
+  }
 }

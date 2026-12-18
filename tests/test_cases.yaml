@@ -32,7 +32,7 @@ tests:
     input: "references/quality-assurance.md"
     expected: "checklist terukur margin/kontras/overflow dan beda skor pengukuran vs inspeksi"
     assert: "qc_checklist"
-  - id: T07-mcp-status
+  - id: T07-cli-auth-status
     type: mcp-read
     input: "canva status"
     expected: "connected"

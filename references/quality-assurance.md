@@ -63,3 +63,9 @@ Algoritma T09: untuk tiap halaman catat `page_role`
 posisi aktual (left/top), posisi referensi = median elemen sejenis
 dalam peran yang sama, dan deviasi = |aktual - referensi|.
 Lulus bila deviasi maksimum elemen sejenis seperan <= 8 px.
+
+Presisi T09: grouping key = (page_role, element_type, element_identity
+berupa teks/peran elemen, mis. judul utama vs subjudul). Median left
+dan top dihitung terpisah. Kelompok wajib minimal 2 halaman pembanding;
+kurang dari itu status TIDAK CUKUP SAMPEL, bukan lulus. Elemen tidak
+ditemukan di halaman seperan dicatat sebagai temuan, bukan diabaikan.
