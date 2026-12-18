@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def load_cases(path):
     """Baca YAML dengan PyYAML + validasi skema. Gagal keras bila rusak."""
     import yaml
-    data = yaml.safe_load(open(path, encoding="utf-8"))
+    with open(path, encoding="utf-8") as fh: data = yaml.safe_load(fh)
     cases = data.get("tests") if isinstance(data, dict) else None
     if not isinstance(cases, list) or not cases:
         raise ValueError("test_cases.yaml: field tests harus daftar tidak kosong")
@@ -44,7 +44,8 @@ def all_repo_text():
         for fn in fns:
             p = os.path.join(dp, fn)
             if fn == "LICENSE": continue  # atribusi copyright sah
-            try: out.append(open(p, encoding="utf-8").read())
+            try:
+                with open(p, encoding="utf-8") as fh: out.append(fh.read())
             except (UnicodeDecodeError, OSError): pass
     return "\n".join(out).lower()
 
