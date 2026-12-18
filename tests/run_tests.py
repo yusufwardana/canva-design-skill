@@ -4,7 +4,7 @@
 Runner membaca tests/test_cases.yaml, menjalankan assertion berdasarkan
 tipe pengujian, dan melaporkan PASS/FAIL/SKIP dari hasil aktual.
 Path CLI Canva dari env CANVA_CLI, default 'canva' di PATH; bila tidak
-ditemukan, test mcp-read menjadi SKIP, bukan FAIL palsu.
+ditemukan, test cli-check menjadi SKIP, bukan FAIL palsu.
 """
 import os, re, shutil, subprocess, sys
 
@@ -30,7 +30,7 @@ def load_cases(path):
         if c["id"] in seen:
             raise ValueError(f"ID test duplikat: {c['id']}")
         seen.add(c["id"])
-        if c["type"] not in ("static", "mcp-read", "cli-check", "manual"):
+        if c["type"] not in ("static", "cli-check", "cli-check", "manual"):
             raise ValueError(f"tipe test tidak dikenal: {c['type']}")
         for field in ("id", "type", "input", "expected", "assert"):
             if not isinstance(c[field], str) or not c[field].strip():

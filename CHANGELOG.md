@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.3.4
+- Metadata evidence sinkron, evidence lama ditandai historical.
+
+## v2.3.3
+- Logika boolean score_total, identitas T09.
+
 ## v2.3.2
 - T09 dipecah di YAML, validator menolak boolean.
 

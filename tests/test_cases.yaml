@@ -1,5 +1,5 @@
 # Test suite canva-design — jalankan dengan tests/run_tests.py
-# Tipe: static (file/isi repo), mcp-read (baca-saja, tanpa kredit),
+# Tipe: static (file/isi repo), cli-check (baca-saja, tanpa kredit),
 # manual (butuh persetujuan pengguna / desain uji khusus).
 tests:
   - id: T01-trigger

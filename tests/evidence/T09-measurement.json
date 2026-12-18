@@ -16,8 +16,8 @@
   "tolerance_px": 8,
   "note": "dibandingkan tanpa pemisahan peran pada pengukuran awal; algoritma peran sudah didokumentasikan",
   "timestamp": "2026-12-18T14:37:00+07:00",
-  "skill_version": "2.3.1",
-  "design_id": "desain uji",
+  "skill_version": "2.3.4",
+  "design_id": "carousel-5-slide-lokal + DAHeD0DBRAI",
   "role_based": {
     "cover": "TIDAK CUKUP SAMPEL",
     "penutup": "TIDAK CUKUP SAMPEL",
