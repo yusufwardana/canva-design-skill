@@ -52,8 +52,17 @@ saja. Gratis, tidak makan kredit.
    `read-design`: judul, halaman, isi, aset (`get-assets` bila perlu).
    Cek koneksi dulu: `/opt/hatch/bin/canva status`.
 2. **Modif dengan aset di Canva.** Salin desain Bos dengan `copy-design`
-   (template asli jangan diubah), lalu ubah isinya dengan `edit-design`
-   memakai aset yang sudah ada di akun Canva Bos. Jangan `create-design` /
+   (template asli jangan diubah). Untuk mengubah isi salinannya, baca
+   salinan itu dengan `read-design` + `open_transaction: true` dan
+   `filter.fields` memuat `design_content` + `thumbnails` — dari situ
+   dapat `transaction_id` dan `locator_id` tiap elemen
+   (format `PB...-LB...`). Baca biasa tanpa transaksi tidak memberi
+   penanda elemen, itu bukan batas Canva. Lalu `edit-design` dengan
+   `finalize: "keep_open"` dan operasi seperti `replace_text` /
+   `update_fill` memakai aset yang sudah ada di akun Canva Bos.
+   Tunjukkan pratinjau draf ke Bos, simpan permanen (`finalize: "commit"`,
+   tanpa operasi) hanya sesudah Bos menyetujui pratinjaunya; batalkan
+   dengan `finalize: "cancel"` bila tidak jadi. Jangan `create-design` /
    `generate-image` (AI, makan kredit) kecuali Bos memerintahkan eksplisit.
 3. **Audit dengan kaidah graphic design** sebelum render:
    - Hierarki: satu fokus utama, judul paling besar, urutan baca jelas.
@@ -93,6 +102,13 @@ postang posting"). Hasil berhenti sebagai file di workspace.
 
 ## Batasan yang sudah terbukti
 
+- Jalur salin → render ekspor terbukti jalan tanpa kredit AI
+  (18 Des 2026, template seminar). Penanda elemen untuk modif teks
+  terbukti tersedia lewat `read-design` + `open_transaction: true`
+  pada salinan yang sama (18 Des 2026: 10 elemen teks terbaca dengan
+  `locator_id`-nya). Eksekusi `edit-design`-nya sendiri belum dijalankan
+  sampai commit; uji pertama lakukan di salinan, draf `keep_open` dulu,
+  pratinjau ke Bos, baru commit atas persetujuan Bos.
 - File lokal tidak bisa diunggah langsung ke Canva. Upload hanya dari URL
   HTTPS publik. Jangan publikasikan file lokal demi mengunggahnya.
 - `create-design` tidak bisa menerapkan brand template; template pilihan Bos
