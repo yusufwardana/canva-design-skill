@@ -20,8 +20,6 @@ for path in sorted(glob.glob("tests/evidence/*.json")):
             print(f"PASS {path}: skor konsisten {total}")
     else:
         print(f"PASS {path}: struktur JSON valid")
-sys.exit(0 if ok else 1)
-
 # integritas: hash manifest harus cocok bila ada
 import os
 manifest = "tests/evidence/manifest.sha256"
@@ -33,3 +31,4 @@ if os.path.exists(manifest):
             print(f"FAIL integritas {path}: hash berubah sesudah pengujian")
             sys.exit(1)
     print("PASS integritas evidence: hash cocok")
+sys.exit(0 if ok else 1)
