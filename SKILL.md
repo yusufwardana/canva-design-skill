@@ -25,6 +25,16 @@ Skill modular untuk agen AI. Instruksi utama di file ini; detail di
 5. **Jangan mengarang kemampuan MCP.** Verifikasi tool dari daftar tool
    server yang terhubung; tool yang tidak terdaftar dianggap tidak ada.
 
+## Gerbang template
+
+Tujuan skill ini memakai template yang ada di Canva, bukan render
+sendiri. Kalau pengguna belum memberi link, cari dulu di akunnya
+dengan search-designs memakai kata kunci topik. Kalau tidak ada
+template yang benar-benar cocok, berhenti: laporkan hasil pencarian,
+beri tautan galeri template Canva untuk topik itu, minta pengguna
+memilih satu link. Dilarang mengganti dengan render kode sendiri dan
+dilarang memaksakan template yang temanya tidak cocok.
+
 ## Workflow inti
 
 1. Pahami brief pengguna.
