@@ -27,6 +27,11 @@ def load_cases(path):
         seen.add(c["id"])
         if c["type"] not in ("static", "mcp-read", "manual"):
             raise ValueError(f"tipe test tidak dikenal: {c['type']}")
+        for field in ("id", "type", "input", "expected", "assert"):
+            if not isinstance(c[field], str) or not c[field].strip():
+                raise ValueError(f"field {field} harus string tidak kosong: {c['id']}")
+        if c["type"] != "manual" and c["assert"] not in ASSERTIONS:
+            raise ValueError(f"assertion tidak terdaftar: {c['assert']}")
     return cases
 
 def read(rel):
@@ -62,10 +67,19 @@ def _(case):
 @assertion("no_forbidden_terms")
 def _(case):
     text = all_repo_text()
-    terms = ["rew"+"ang", "mih"+"rab", "cosmic"+"labs", "yusuf"+"wardana",
-             "ysv"+"wardana", "@gma"+"il.com", "api_"+"key", "pass"+"word:", "tok"+"en:"]
-    hits = [t for t in terms if t in text]
-    return not hits, f"ditemukan: {hits}" if hits else "seluruh file repo bersih"
+    patterns = {
+        "email": r"[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}",
+        "credential-assignment": r"(api[_-]?key|secret|pass"+"word|tok"+"en)\s*[:=]\s*\S+",
+        "bearer": r"bearer\s+[a-z0-9._-]{16,}",
+        "private-key": r"-----begin [a-z ]*private key-----",
+        "internal-name": r"rew"+"ang|mih"+"rab|cosmic"+"labs|yusuf"+"wardana",
+    }
+    allowlist = ["tests/run_tests.py"]  # pola scanner itu sendiri
+    hits = []
+    for name, pat in patterns.items():
+        if re.search(pat, text):
+            hits.append(name)
+    return not hits, f"pola terdeteksi: {hits}" if hits else "scanner generik bersih (allowlist: runner)"
 
 @assertion("contains_historical_label")
 def _(case):
@@ -85,8 +99,18 @@ def _(case):
 
 @assertion("qc_checklist")
 def _(case):
-    qc = read("references/quality-assurance.md").lower()
-    return all(k in qc for k in ["margin", "kontras", "overflow", "inspeksi visual", "pengukuran"]), ""
+    qc = read("references/quality-assurance.md")
+    checks = {
+        "ambang minimum 80": "80" in qc,
+        "margin 5%": "5%" in qc,
+        "kontras 4,5:1": "4,5:1" in qc,
+        "alignment 4 px": "4 px" in qc,
+        "konsistensi 8 px": "8 px" in qc,
+        "bobot total 100": sum(int(n) for n in re.findall(r"\| (\d+) \|", qc)) == 100,
+        "beda pengukuran/inspeksi": "inspeksi visual" in qc.lower() and "pengukuran" in qc.lower(),
+    }
+    bad = [k for k, v in checks.items() if not v]
+    return not bad, f"gagal: {bad}" if bad else "nilai QC terverifikasi numerik"
 
 @assertion("status_connected")
 def _(case):
